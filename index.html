@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ERP Dashboard</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins','Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:#7b1e57;
+    color:white;
+    overflow:auto;
+}
+
+.logo{
+    background:white;
+    padding:10px;
+}
+
+.logo img{
+    width:100%;
+}
+
+.menu{
+    padding:10px;
+}
+
+.menu-item{
+    padding:12px;
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.menu-item:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.submenu{
+    display:none;
+    padding-left:15px;
+}
+
+.sub-item{
+    padding:8px;
+    font-size:13px;
+}
+
+.sub-item:hover{
+    background:rgba(255,255,255,0.2);
+    border-radius:6px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid rgba(255,255,255,0.2);
+    margin:10px 0;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#f7941d;
+    padding:12px 20px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+}
+
+.nav-right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.profile img{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+.badge{
+    background:red;
+    padding:3px 7px;
+    border-radius:50%;
+    font-size:12px;
+}
+
+/* BLUE CARD */
+.top-card{
+    margin:20px;
+    background:linear-gradient(90deg,#1e88e5,#1565c0);
+    padding:18px;
+    border-radius:12px;
+    color:white;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.tag{
+    background:rgba(255,255,255,0.2);
+    padding:4px 10px;
+    border-radius:8px;
+}
+
+h2{
+    font-size:20px;
+    font-weight:600;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    padding:14px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    border-left:5px solid #1e88e5;
+}
+
+.icon{
+    background:#1e88e5;
+    color:white;
+    padding:14px;
+    border-radius:50%;
+}
+
+/* REMARK */
+.remark{
+    margin:20px;
+    background:#f5e1a4;
+    padding:18px;
+    border-radius:10px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.remark .icon{
+    background:#ffb300;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="logo">
+    <img src="logo.png">
+</div>
+
+<div class="menu">
+
+<div class="menu-item"><span><i class="fa fa-home"></i> Dashboard</span></div>
+
+<hr>
+
+<div class="menu-item" onclick="toggleMenu('c1')">
+<span><i class="fa fa-book"></i> Course Related</span>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="submenu" id="c1">
+<div class="sub-item">Examination Admit Card</div>
+<div class="sub-item">My Courses - Major</div>
+<div class="sub-item">My Courses - Minor</div>
+<div class="sub-item">View Session Plan</div>
+<div class="sub-item">View Student Transcript</div>
+</div>
+
+<hr>
+
+<div class="menu-item" onclick="toggleMenu('c2')">
+<span><i class="fa fa-user"></i> Student Related</span>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="submenu" id="c2">
+<div class="sub-item">Student Grievance</div>
+<div class="sub-item">View Academic Calendar</div>
+<div class="sub-item">View Student Attendance</div>
+</div>
+
+<hr>
+
+<div class="menu-item" onclick="toggleMenu('c3')">
+<span><i class="fa fa-file"></i> Examination Management</span>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="submenu" id="c3">
+<div class="sub-item">Student Examination Form</div>
+</div>
+
+<hr>
+
+<div class="menu-item" onclick="toggleMenu('c4')">
+<span><i class="fa fa-wallet"></i> Fee Management</span>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="submenu" id="c4">
+<div class="sub-item">Pay Academic Fee</div>
+<div class="sub-item">Pay Other Fee</div>
+</div>
+
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="navbar">
+    <div>Active Academic Year : 2025-26 Odd Term</div>
+
+    <div class="nav-right">
+        <span>Welcome Ishwari Sanjay Phalke</span>
+        <i class="fa fa-bell"></i><span class="badge">0</span>
+        <div class="profile">
+            <img src="image.jpeg">
+        </div>
+    </div>
+</div>
+
+<div class="top-card">
+    <div class="top-row">
+        <span>2024-B-02102005C</span>
+        <span>CR Earned: <span class="tag">58/0</span></span>
+    </div>
+
+    <h2>Bachelor of Technology (2024 Pattern)</h2>
+
+    <div class="top-row" style="margin-top:10px;">
+        <span>Student Type: <span class="tag">REGULAR First Year</span></span>
+        <span>Minor Package: <span class="tag">Computational Intelligence</span></span>
+    </div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon"><i class="fa fa-users"></i></div>
+<div><h4>Class / Division</h4><p><b>B Tech CS & IT Sem IV / B</b></p></div>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa fa-chart-line"></i></div>
+<div><h4>Attendance</h4><p style="color:red;">--</p></div>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa fa-book"></i></div>
+<div><h4>Credits Registered</h4><p><b>0</b></p></div>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa fa-user"></i></div>
+<div><h4>Mentor</h4><p><b>Not Assigned</b></p></div>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa fa-wallet"></i></div>
+<div><h4>Pending Fees</h4><p style="color:red;"><b>₹38,300</b></p></div>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa fa-comment"></i></div>
+<div><h4>Remark from Dept</h4><p><b>No Remarks</b></p></div>
+</div>
+
+</div>
+
+<div class="remark">
+<div class="icon"><i class="fa fa-exclamation"></i></div>
+<div>
+<b>Remark - from Office</b><br>
+No remarks from office
+</div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(id){
+    let m=document.getElementById(id);
+    m.style.display = (m.style.display==="block")?"none":"block";
+}
+</script>
+
+</body>
+</html>
